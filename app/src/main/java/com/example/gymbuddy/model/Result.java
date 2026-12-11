@@ -1,0 +1,24 @@
+package com.example.gymbuddy.model;
+
+/** Outcome of a repository operation: either a value or a user-facing error message. */
+public final class Result<T> {
+    public final T value;
+    public final String error;
+
+    private Result(T value, String error) {
+        this.value = value;
+        this.error = error;
+    }
+
+    public static <T> Result<T> ok(T value) {
+        return new Result<>(value, null);
+    }
+
+    public static <T> Result<T> fail(String error) {
+        return new Result<>(null, error);
+    }
+
+    public boolean isOk() {
+        return error == null;
+    }
+}
