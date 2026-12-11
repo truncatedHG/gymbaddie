@@ -1,5 +1,8 @@
 <resources>
     <string name="app_name">GymBuddy</string>
+    <string name="brand_gym" translatable="false">GYM</string>
+    <string name="brand_buddy" translatable="false">BUDDY</string>
+    <string name="brand_tagline">Gym class enrollment</string>
 
     <string name="title_register">Member Registration</string>
     <string name="title_member_dashboard">Member Dashboard</string>

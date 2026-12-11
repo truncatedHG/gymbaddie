@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- GymBuddy brand palette -->
+    <color name="black_emerald">#131D1E</color>
+    <color name="brilliant_turquoise">#02A08A</color>
+    <color name="summer_turquoise">#028474</color>
+    <color name="emerald_stone">#08655F</color>
+    <color name="black_soap">#1D4238</color>
+
+    <!-- Supporting tones -->
+    <color name="brand_surface">#18272A</color>
+    <color name="brand_surface_high">#1F3134</color>
+    <color name="brand_on_surface">#E6F2EF</color>
+    <color name="brand_on_surface_variant">#A9C4BE</color>
+    <color name="brand_mint">#7FE0CF</color>
+    <color name="brand_error">#FFB4AB</color>
+    <color name="brand_on_error">#690005</color>
+</resources>
