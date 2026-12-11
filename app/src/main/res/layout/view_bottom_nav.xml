@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Member bottom navigation. The activity root already pads for the system nav bar,
+     so the built-in inset padding is disabled. -->
+<com.google.android.material.bottomnavigation.BottomNavigationView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/bottomNav"
+    style="@style/Widget.GymBuddy.BottomNav"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:menu="@menu/menu_member_tabs"
+    app:paddingBottomSystemWindowInsets="false" />

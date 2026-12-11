@@ -1,42 +1,65 @@
 package com.example.gymbuddy.ui.member;
 
-import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-import androidx.appcompat.app.AlertDialog;
+import androidx.annotation.DrawableRes;
+import androidx.annotation.IdRes;
+import androidx.annotation.StringRes;
 
 import com.example.gymbuddy.R;
-import com.example.gymbuddy.model.AttendanceRecord;
 import com.example.gymbuddy.model.Enrollment;
-import com.example.gymbuddy.model.GymRules;
 import com.example.gymbuddy.model.Role;
 import com.example.gymbuddy.model.User;
-import com.example.gymbuddy.ui.BaseListActivity;
 import com.example.gymbuddy.ui.Format;
 
-import java.util.ArrayList;
-import java.util.List;
+/** Greeting, points balance, quick actions and current (active) enrollments. */
+public class MemberDashboardActivity extends MemberTabActivity {
 
-/** Points balance, current enrollments with session progress, and attendance history. */
-public class MemberDashboardActivity extends BaseListActivity {
-
-    private List<Enrollment> enrollments = new ArrayList<>();
+    private TextView greeting;
+    private TextView points;
+    private LinearLayout enrollmentContainer;
+    private View emptyEnrollments;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         if (!requireRole(Role.MEMBER)) return;
+        setContentView(R.layout.activity_member_home);
 
-        setPrimaryButton(getString(R.string.action_browse_classes),
-                v -> startActivity(new Intent(this, ClassBrowseActivity.class)));
-        setListTitle("My enrollments (tap for attendance)");
-        list.setOnItemClickListener((parent, view, position, id) ->
-                showAttendance(enrollments.get(position)));
+        setupDashboardTopBar("");
+        setTopBarEnd(R.drawable.ic_account_circle, getString(R.string.action_profile),
+                v -> openTab(R.id.nav_profile));
+        setupBottomNav(R.id.nav_home);
+
+        greeting = findViewById(R.id.textGreeting);
+        points = findViewById(R.id.textPoints);
+        enrollmentContainer = findViewById(R.id.enrollmentContainer);
+        emptyEnrollments = findViewById(R.id.emptyEnrollments);
+
+        bindQuickAction(R.id.quickViewClasses, R.drawable.ic_fitness_center, R.string.quick_view_classes,
+                R.id.nav_classes);
+        bindQuickAction(R.id.quickEnroll, R.drawable.ic_add, R.string.quick_enroll, R.id.nav_classes);
+        bindQuickAction(R.id.quickProgress, R.drawable.ic_bar_chart, R.string.quick_progress,
+                R.id.nav_my_classes);
+        bindQuickAction(R.id.quickHistory, R.drawable.ic_history, R.string.quick_history, R.id.nav_history);
+        findViewById(R.id.buttonBrowse).setOnClickListener(v -> openTab(R.id.nav_classes));
     }
 
     @Override
-    protected boolean showLogout() {
+    protected boolean isHome() {
         return true;
+    }
+
+    private void bindQuickAction(@IdRes int tileId, @DrawableRes int icon, @StringRes int label, @IdRes int tab) {
+        View tile = findViewById(tileId);
+        ((ImageView) tile.findViewById(R.id.quickIcon)).setImageResource(icon);
+        ((TextView) tile.findViewById(R.id.quickLabel)).setText(label);
+        tile.setContentDescription(getString(label).replace('\n', ' '));
+        tile.setOnClickListener(v -> openTab(tab));
     }
 
     @Override
@@ -45,48 +68,25 @@ public class MemberDashboardActivity extends BaseListActivity {
         if (session.getRole() != Role.MEMBER) return;
         User member = repo.getUser(session.getUserId());
         if (member == null) {
-            session.logout();
-            goToLogin();
+            logout();
             return;
         }
-        enrollments = repo.getMemberEnrollments(member.id);
+        greeting.setText(getString(R.string.greeting, firstName(member.fullName)));
+        points.setText(Format.points(member.points));
 
-        int active = 0;
-        for (Enrollment e : enrollments) if (e.status == Enrollment.Status.ACTIVE) active++;
-        header.setText("Welcome, " + member.fullName
-                + "\nCredit points: " + Format.points(member.points)
-                + "\nActive enrollments: " + active);
-
-        List<String> rows = new ArrayList<>();
-        for (Enrollment e : enrollments) {
-            rows.add(e.className + " (" + e.classType.displayName + ")"
-                    + "\nEnrollment: " + e.status.name().charAt(0) + e.status.name().substring(1).toLowerCase()
-                    + "  •  Class: " + e.classStatus.label
-                    + "\nTrainer: " + Format.trainer(e.trainerName)
-                    + "\nSessions attended: " + e.sessionsAttended + "  •  Class progress: "
-                    + e.classSessionsCompleted + "/" + GymRules.SESSIONS_PER_CLASS);
+        enrollmentContainer.removeAllViews();
+        for (Enrollment e : repo.getMemberEnrollments(member.id)) {
+            if (e.status != Enrollment.Status.ACTIVE) continue;
+            View card = EnrollmentCards.create(enrollmentContainer, e, false);
+            card.setOnClickListener(v -> openTab(R.id.nav_my_classes));
+            enrollmentContainer.addView(card);
         }
-        showRows(rows);
+        emptyEnrollments.setVisibility(enrollmentContainer.getChildCount() == 0 ? View.VISIBLE : View.GONE);
     }
 
-    private void showAttendance(Enrollment enrollment) {
-        List<AttendanceRecord> records = repo.getAttendance(enrollment.id);
-        StringBuilder sb = new StringBuilder();
-        if (records.isEmpty()) {
-            sb.append("No sessions recorded yet.");
-        } else {
-            for (AttendanceRecord r : records) {
-                sb.append("Session ").append(r.sessionNumber).append(": ")
-                        .append(r.present ? "Present (−" + GymRules.POINTS_PER_SESSION + " pts)" : "Absent")
-                        .append("\n   ").append(Format.dateTime(r.markedAt)).append('\n');
-            }
-            sb.append("\nAttended ").append(enrollment.sessionsAttended).append(" of ")
-                    .append(records.size()).append(" sessions held.");
-        }
-        new AlertDialog.Builder(this)
-                .setTitle(enrollment.className + " — attendance")
-                .setMessage(sb.toString())
-                .setPositiveButton(R.string.action_close, null)
-                .show();
+    private static String firstName(String fullName) {
+        String trimmed = fullName == null ? "" : fullName.trim();
+        int space = trimmed.indexOf(' ');
+        return space > 0 ? trimmed.substring(0, space) : trimmed;
     }
 }

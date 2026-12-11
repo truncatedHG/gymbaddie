@@ -1,7 +1,13 @@
 package com.example.gymbuddy.ui;
 
-import com.example.gymbuddy.model.GymClass;
-import com.example.gymbuddy.model.GymRules;
+import android.content.Context;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
+
+import androidx.core.content.ContextCompat;
+
+import com.example.gymbuddy.R;
 
 import java.text.DateFormat;
 import java.util.Date;
@@ -25,12 +31,15 @@ public final class Format {
         return trainerName == null ? "Unassigned" : trainerName;
     }
 
-    /** Multi-line summary of a class used in several lists. */
-    public static String classSummary(GymClass c) {
-        return c.name + " (" + c.type.displayName + ")"
-                + "\nCost: " + points(c.cost()) + " pts  •  Trainer: " + trainer(c.trainerName)
-                + "\nStatus: " + c.status.label
-                + "  •  Members: " + c.enrolledCount
-                + "  •  Sessions: " + c.sessionsCompleted + "/" + GymRules.SESSIONS_PER_CLASS;
+    /** Colors every occurrence of {@code token} in {@code text} with the brand cyan. */
+    public static CharSequence highlight(Context context, String text, String token) {
+        SpannableString spannable = new SpannableString(text);
+        if (token.isEmpty()) return spannable;
+        int color = ContextCompat.getColor(context, R.color.gb_cyan);
+        for (int i = text.indexOf(token); i >= 0; i = text.indexOf(token, i + token.length())) {
+            spannable.setSpan(new ForegroundColorSpan(color), i, i + token.length(),
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        return spannable;
     }
 }

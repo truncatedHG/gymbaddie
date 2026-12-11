@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stack of gold coins for the credit points card. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <!-- back stack -->
+    <path android:fillColor="@color/gb_gold_dark"
+        android:pathData="M4,18v16c0,2.2 4.9,4 11,4s11,-1.8 11,-4V18z" />
+    <path android:fillColor="@color/gb_gold"
+        android:pathData="M4,18a11,4 0 1,0 22,0a11,4 0 1,0 -22,0z" />
+    <path android:fillColor="@color/gb_gold"
+        android:pathData="M4,24c0,2.2 4.9,4 11,4s11,-1.8 11,-4v1c0,2.2 -4.9,4 -11,4S4,27.2 4,25z" />
+    <path android:fillColor="@color/gb_gold"
+        android:pathData="M4,30c0,2.2 4.9,4 11,4s11,-1.8 11,-4v1c0,2.2 -4.9,4 -11,4S4,33.2 4,31z" />
+    <!-- front stack -->
+    <path android:fillColor="@color/gb_gold_dark"
+        android:pathData="M20,28v12c0,2.2 4.9,4 11,4s11,-1.8 11,-4V28z" />
+    <path android:fillColor="@color/gb_gold"
+        android:pathData="M20,28a11,4 0 1,0 22,0a11,4 0 1,0 -22,0z" />
+    <path android:fillColor="@color/gb_gold"
+        android:pathData="M20,34c0,2.2 4.9,4 11,4s11,-1.8 11,-4v1c0,2.2 -4.9,4 -11,4s-11,-1.8 -11,-4z" />
+</vector>

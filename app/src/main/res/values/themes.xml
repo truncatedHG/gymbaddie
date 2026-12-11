@@ -1,48 +1,38 @@
 <resources>
-    <!-- Dark-only brand theme built from the GymBuddy palette. -->
-    <style name="Theme.GymBuddy" parent="Theme.Material3.Dark">
-        <item name="colorPrimary">@color/brilliant_turquoise</item>
-        <item name="colorOnPrimary">@color/black_emerald</item>
-        <item name="colorPrimaryContainer">@color/emerald_stone</item>
-        <item name="colorOnPrimaryContainer">@color/brand_on_surface</item>
+    <!-- Dark-only brand theme. Screens draw their own top bar (see view_top_bar.xml). -->
+    <style name="Theme.GymBuddy" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/gb_cyan</item>
+        <item name="colorOnPrimary">@color/gb_on_cyan</item>
+        <item name="colorPrimaryContainer">@color/gb_cyan_container</item>
+        <item name="colorOnPrimaryContainer">@color/gb_cyan</item>
 
-        <item name="colorSecondary">@color/summer_turquoise</item>
-        <item name="colorOnSecondary">@color/brand_on_surface</item>
-        <item name="colorSecondaryContainer">@color/black_soap</item>
-        <item name="colorOnSecondaryContainer">@color/brand_mint</item>
+        <item name="colorSecondary">@color/gb_cyan</item>
+        <item name="colorOnSecondary">@color/gb_on_cyan</item>
+        <item name="colorSecondaryContainer">@color/gb_cyan_container</item>
+        <item name="colorOnSecondaryContainer">@color/gb_cyan</item>
 
-        <item name="colorTertiary">@color/brand_mint</item>
-        <item name="colorOnTertiary">@color/black_emerald</item>
+        <item name="colorTertiary">@color/gb_gold</item>
+        <item name="colorOnTertiary">@color/gb_on_cyan</item>
 
-        <item name="android:colorBackground">@color/black_emerald</item>
-        <item name="colorOnBackground">@color/brand_on_surface</item>
-        <item name="colorSurface">@color/black_emerald</item>
-        <item name="colorOnSurface">@color/brand_on_surface</item>
-        <item name="colorSurfaceVariant">@color/black_soap</item>
-        <item name="colorOnSurfaceVariant">@color/brand_on_surface_variant</item>
-        <item name="colorSurfaceContainerLowest">@color/black_emerald</item>
-        <item name="colorSurfaceContainerLow">@color/brand_surface</item>
-        <item name="colorSurfaceContainer">@color/brand_surface</item>
-        <item name="colorSurfaceContainerHigh">@color/brand_surface_high</item>
-        <item name="colorSurfaceContainerHighest">@color/black_soap</item>
-        <item name="colorOutline">@color/emerald_stone</item>
-        <item name="colorOutlineVariant">@color/black_soap</item>
+        <item name="android:colorBackground">@color/gb_background</item>
+        <item name="android:windowBackground">@color/gb_background</item>
+        <item name="colorOnBackground">@color/gb_text</item>
+        <item name="colorSurface">@color/gb_background</item>
+        <item name="colorOnSurface">@color/gb_text</item>
+        <item name="colorSurfaceVariant">@color/gb_surface_high</item>
+        <item name="colorOnSurfaceVariant">@color/gb_text_muted</item>
+        <item name="colorSurfaceContainerLowest">@color/gb_background</item>
+        <item name="colorSurfaceContainerLow">@color/gb_surface</item>
+        <item name="colorSurfaceContainer">@color/gb_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/gb_surface_high</item>
+        <item name="colorSurfaceContainerHighest">@color/gb_surface_highest</item>
+        <item name="colorOutline">@color/gb_outline</item>
+        <item name="colorOutlineVariant">@color/gb_outline</item>
 
-        <item name="colorError">@color/brand_error</item>
-        <item name="colorOnError">@color/brand_on_error</item>
+        <item name="colorError">@color/gb_error</item>
+        <item name="colorOnError">@color/gb_on_error</item>
 
-        <!-- Action bar + system bars -->
-        <item name="actionBarStyle">@style/Widget.GymBuddy.ActionBar</item>
-        <item name="android:statusBarColor">@color/black_emerald</item>
-        <item name="android:navigationBarColor">@color/black_emerald</item>
-    </style>
-
-    <style name="Widget.GymBuddy.ActionBar" parent="Widget.Material3.ActionBar.Solid">
-        <item name="background">@color/black_soap</item>
-        <item name="titleTextStyle">@style/TextAppearance.GymBuddy.ActionBarTitle</item>
-    </style>
-
-    <style name="TextAppearance.GymBuddy.ActionBarTitle" parent="TextAppearance.Material3.TitleLarge">
-        <item name="android:textColor">@color/brand_on_surface</item>
+        <item name="materialButtonStyle">@style/Widget.GymBuddy.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.GymBuddy.Button.Outlined</item>
     </style>
 </resources>

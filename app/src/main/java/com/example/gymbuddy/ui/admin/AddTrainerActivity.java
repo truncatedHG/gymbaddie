@@ -19,6 +19,7 @@ public class AddTrainerActivity extends AccountFormActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         if (!requireRole(Role.ADMIN)) return;
+        setupTopBar(getString(R.string.title_add_trainer));
         findViewById(R.id.memberFields).setVisibility(View.GONE);
         findViewById(R.id.trainerFields).setVisibility(View.VISIBLE);
         specialty = findViewById(R.id.spinnerSpecialty);

@@ -57,6 +57,8 @@ public abstract class AccountFormActivity extends BaseActivity {
             return;
         }
         photoPath = saved;
+        photo.setImageTintList(null);
+        photo.setPadding(0, 0, 0, 0);
         photo.setImageURI(Uri.fromFile(new File(saved)));
     }
 

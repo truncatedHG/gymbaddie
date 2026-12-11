@@ -20,6 +20,7 @@ public class RegisterActivity extends AccountFormActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setupTopBar(getString(R.string.title_register));
         phone = findViewById(R.id.inputPhone);
         age = findViewById(R.id.inputAge);
         gender = findViewById(R.id.spinnerGender);

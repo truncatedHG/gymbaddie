@@ -1,18 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- GymBuddy brand palette -->
-    <color name="black_emerald">#131D1E</color>
+    <!-- Launcher icon background (unchanged from the original palette) -->
     <color name="brilliant_turquoise">#02A08A</color>
-    <color name="summer_turquoise">#028474</color>
-    <color name="emerald_stone">#08655F</color>
-    <color name="black_soap">#1D4238</color>
 
-    <!-- Supporting tones -->
-    <color name="brand_surface">#18272A</color>
-    <color name="brand_surface_high">#1F3134</color>
-    <color name="brand_on_surface">#E6F2EF</color>
-    <color name="brand_on_surface_variant">#A9C4BE</color>
-    <color name="brand_mint">#7FE0CF</color>
-    <color name="brand_error">#FFB4AB</color>
-    <color name="brand_on_error">#690005</color>
+    <!-- GymBuddy brand palette (matches the app wireframe: near-black with electric cyan) -->
+    <color name="gb_background">#0A1113</color>
+    <color name="gb_surface">#131C1F</color>
+    <color name="gb_surface_high">#1A2528</color>
+    <color name="gb_surface_highest">#223034</color>
+    <color name="gb_outline">#2A3A3E</color>
+
+    <color name="gb_cyan">#1FD5CB</color>
+    <color name="gb_cyan_dark">#0E7F79</color>
+    <color name="gb_cyan_container">#0F3A3A</color>
+    <color name="gb_on_cyan">#04201E</color>
+
+    <color name="gb_text">#F2F7F7</color>
+    <color name="gb_text_muted">#9DB1B3</color>
+    <color name="gb_text_disabled">#5E7174</color>
+
+    <color name="gb_gold">#F5C542</color>
+    <color name="gb_gold_dark">#C8922A</color>
+
+    <!-- Class status colors -->
+    <color name="gb_status_not_started">#1FD5CB</color>
+    <color name="gb_status_started">#3DDC84</color>
+    <color name="gb_status_completed">#B57BFF</color>
+    <color name="gb_status_cancelled">#FF6B6B</color>
+
+    <color name="gb_error">#FF6B6B</color>
+    <color name="gb_on_error">#3A0000</color>
+
+    <!-- Class artwork gradients -->
+    <color name="art_sun_top">#3B2A5C</color>
+    <color name="art_sun_mid">#E8743B</color>
+    <color name="art_sun_bottom">#F7B267</color>
+    <color name="art_fire_top">#1E1A2A</color>
+    <color name="art_fire_mid">#C2452D</color>
+    <color name="art_fire_bottom">#F39C4A</color>
+    <color name="art_neon_top">#2A1745</color>
+    <color name="art_neon_mid">#C2378F</color>
+    <color name="art_neon_bottom">#F2789F</color>
+    <color name="art_silhouette">#E60A0D12</color>
 </resources>
