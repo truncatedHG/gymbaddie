@@ -122,12 +122,13 @@
 
                     <ImageView
                         android:id="@+id/ivHeartPulse"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
+                        android:layout_width="64dp"
+                        android:layout_height="64dp"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_heart_pulse" />
+                        android:contentDescription="@string/hospital_full_name"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/hospital_logo" />
                 </RelativeLayout>
             </com.google.android.material.card.MaterialCardView>
 
