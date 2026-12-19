@@ -3,13 +3,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.gymbuddy"
+    namespace = "com.example.stmartincare"
     compileSdk {
         version = release(36)
     }
 
     defaultConfig {
-        applicationId = "com.example.gymbuddy"
+        applicationId = "com.example.stmartincare"
         minSdk = 24
         targetSdk = 36
         versionCode = 1

@@ -1,6 +1,6 @@
 <resources>
     <!-- Dark-only brand theme. Screens draw their own top bar (see view_top_bar.xml). -->
-    <style name="Theme.GymBuddy" parent="Theme.Material3.Dark.NoActionBar">
+    <style name="Theme.StMartinCare" parent="Theme.Material3.Dark.NoActionBar">
         <item name="colorPrimary">@color/gb_cyan</item>
         <item name="colorOnPrimary">@color/gb_on_cyan</item>
         <item name="colorPrimaryContainer">@color/gb_cyan_container</item>
