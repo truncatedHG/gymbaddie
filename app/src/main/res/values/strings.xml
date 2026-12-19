@@ -6,6 +6,9 @@
     <string name="emergency_notice">For medical emergencies, please proceed immediately to the Emergency Room (ER).</string>
 
     <string name="title_login">Sign In</string>
+    <string name="title_welcome_back">Welcome Back!</string>
+    <string name="subtitle_sign_in_hint">Sign in to access your account</string>
+    <string name="label_or">or</string>
     <string name="title_register">Patient Registration</string>
     <string name="title_patient_portal">Patient Portal</string>
     <string name="title_staff_dashboard">Staff Dashboard</string>
@@ -27,6 +30,20 @@
     <string name="action_register">Create Patient Account</string>
     <string name="action_booking_guide">Booking Guide &amp; ER Screening</string>
     <string name="action_logout">Log out</string>
+    <string name="dashboard_actions">Dashboard Actions</string>
+
+    <string name="hero_welcome_title">Welcome!</string>
+    <string name="hero_welcome_subtitle">Your health, our priority.</string>
+    <string name="section_quick_actions">Quick Actions</string>
+    <string name="section_latest_updates">Latest Updates</string>
+    <string name="action_view_all">View All →</string>
+    <string name="er_notice_title">ER Triage Notice</string>
+    <string name="er_notice_time">2h ago</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_services">Services</string>
+    <string name="nav_appointments">Appointments</string>
+    <string name="nav_notifications">Notifications</string>
+    <string name="nav_more">More</string>
 
     <string name="demo_accounts_hint">Test accounts:\nadmin / admin123 · staff / staff123\ndr.santos / doctor123 · patient1 / patient123</string>
 </resources>

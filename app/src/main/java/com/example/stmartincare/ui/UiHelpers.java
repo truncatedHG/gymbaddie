@@ -3,15 +3,27 @@ package com.example.stmartincare.ui;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.text.InputType;
+import android.view.Gravity;
+import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.GridLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.card.MaterialCardView;
+import com.example.stmartincare.R;
 
 import com.example.stmartincare.data.SessionManager;
 import com.example.stmartincare.model.HospitalRules;
@@ -144,17 +156,81 @@ public final class UiHelpers {
         return spinner;
     }
 
-    public static Button makeActionButton(Context ctx, String label, Runnable onClick) {
-        Button btn = new Button(ctx);
-        btn.setText(label);
-        btn.setAllCaps(false);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+    public static View makeActionButton(Context ctx, String label, Runnable onClick) {
+        MaterialCardView card = new MaterialCardView(ctx);
+        card.setCardBackgroundColor(ctx.getColor(R.color.surface_white));
+        card.setRadius(dp(ctx, 14));
+        card.setStrokeColor(ctx.getColor(R.color.green_stroke));
+        card.setStrokeWidth(dp(ctx, 1));
+        card.setCardElevation(dp(ctx, 2));
+        card.setClickable(true);
+        card.setFocusable(true);
+        card.setOnClickListener(v -> onClick.run());
+
+        LinearLayout box = new LinearLayout(ctx);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        box.setPadding(dp(ctx, 10), dp(ctx, 12), dp(ctx, 10), dp(ctx, 12));
+
+        RelativeLayout iconCircle = new RelativeLayout(ctx);
+        int circleSize = dp(ctx, 44);
+        LinearLayout.LayoutParams circleLp = new LinearLayout.LayoutParams(circleSize, circleSize);
+        circleLp.gravity = Gravity.CENTER_HORIZONTAL;
+        iconCircle.setLayoutParams(circleLp);
+
+        GradientDrawable circleBg = new GradientDrawable();
+        circleBg.setShape(GradientDrawable.OVAL);
+        circleBg.setColor(ctx.getColor(R.color.green_container));
+        iconCircle.setBackground(circleBg);
+
+        ImageView iconView = new ImageView(ctx);
+        int iconDrawableId = R.drawable.ic_stethoscope;
+        String lower = label.toLowerCase(Locale.US);
+        if (lower.contains("book") || lower.contains("request") || lower.contains("submit")) {
+            iconDrawableId = R.drawable.ic_calendar_add;
+        } else if (lower.contains("track") || lower.contains("queue")) {
+            iconDrawableId = R.drawable.ic_queue_track;
+        } else if (lower.contains("my appointment") || lower.contains("patient list") || lower.contains("appointments")) {
+            iconDrawableId = R.drawable.ic_calendar_check;
+        } else if (lower.contains("notification")) {
+            iconDrawableId = R.drawable.ic_bell;
+        } else if (lower.contains("guide") || lower.contains("assistant") || lower.contains("screening") || lower.contains("check")) {
+            iconDrawableId = R.drawable.ic_robot_assistant;
+        } else if (lower.contains("service")) {
+            iconDrawableId = R.drawable.ic_stethoscope;
+        }
+
+        iconView.setImageResource(iconDrawableId);
+        int iconSize = dp(ctx, 24);
+        RelativeLayout.LayoutParams iconLp = new RelativeLayout.LayoutParams(iconSize, iconSize);
+        iconLp.addRule(RelativeLayout.CENTER_IN_PARENT);
+        iconView.setLayoutParams(iconLp);
+        iconCircle.addView(iconView);
+
+        TextView tv = new TextView(ctx);
+        tv.setText(label);
+        tv.setTextColor(ctx.getColor(R.color.text_primary));
+        tv.setTextSize(12f);
+        tv.setTypeface(Typeface.DEFAULT_BOLD);
+        tv.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams tvLp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT);
-        lp.topMargin = dp(ctx, 8);
-        btn.setLayoutParams(lp);
-        btn.setOnClickListener(v -> onClick.run());
-        return btn;
+        tvLp.topMargin = dp(ctx, 8);
+        tv.setLayoutParams(tvLp);
+
+        box.addView(iconCircle);
+        box.addView(tv);
+        card.addView(box);
+
+        GridLayout.LayoutParams glp = new GridLayout.LayoutParams();
+        glp.width = 0;
+        glp.height = GridLayout.LayoutParams.WRAP_CONTENT;
+        glp.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
+        glp.setMargins(dp(ctx, 4), dp(ctx, 4), dp(ctx, 4), dp(ctx, 4));
+        card.setLayoutParams(glp);
+
+        return card;
     }
 
     public static LinearLayout wrapPadding(Context ctx, android.view.View child) {

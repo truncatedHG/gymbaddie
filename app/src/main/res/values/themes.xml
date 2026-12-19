@@ -1,3 +1,25 @@
-<resources>
-    <style name="Theme.StMartinCare" parent="Theme.Material3.DayNight" />
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.StMartinCare" parent="Theme.Material3.DayNight">
+        <!-- Primary Brand Green -->
+        <item name="colorPrimary">@color/primary_green</item>
+        <item name="colorOnPrimary">@color/surface_white</item>
+        <item name="colorPrimaryContainer">@color/green_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_green_container</item>
+
+        <!-- Secondary Accent Green -->
+        <item name="colorSecondary">@color/primary_green_light</item>
+        <item name="colorOnSecondary">@color/surface_white</item>
+        <item name="colorSecondaryContainer">@color/green_container</item>
+
+        <!-- Background & Surface White -->
+        <item name="android:windowBackground">@color/window_background</item>
+        <item name="colorSurface">@color/surface_white</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/green_stroke</item>
+
+        <!-- Status bar styling -->
+        <item name="android:statusBarColor">@color/primary_green_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
 </resources>

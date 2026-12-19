@@ -1,7 +1,7 @@
 package com.example.stmartincare.ui;
 
 import android.os.Bundle;
-import android.widget.LinearLayout;
+import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,7 +17,7 @@ public abstract class BaseDashboardActivity extends AppCompatActivity {
     protected SessionManager session;
     private TextView headerTitle;
     private TextView headerSubtitle;
-    private LinearLayout actionsContainer;
+    private ViewGroup actionsContainer;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

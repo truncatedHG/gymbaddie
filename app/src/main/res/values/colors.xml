@@ -1,5 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="launcher_background">#1976D2</color>
+    <color name="launcher_background">#2E7D32</color>
+
+    <!-- Medical White & Green Palette -->
+    <color name="primary_green">#2E7D32</color>
+    <color name="primary_green_dark">#1B5E20</color>
+    <color name="primary_green_light">#4CAF50</color>
+    <color name="green_container">#E8F5E9</color>
+    <color name="on_green_container">#0C3B18</color>
+    <color name="green_accent">#A5D6A7</color>
+    <color name="green_stroke">#C2E0C6</color>
+
+    <color name="window_background">#F4F7F4</color>
+    <color name="surface_white">#FFFFFF</color>
+    <color name="text_primary">#1C2B20</color>
+    <color name="text_secondary">#5A6B60</color>
+    <color name="text_muted">#8A9A90</color>
+
+    <!-- Emergency & Alert colors -->
     <color name="emergency_red">#C62828</color>
+    <color name="logout_red">#D32F2F</color>
+    <color name="logout_bg">#FDF2F2</color>
+    <color name="logout_stroke">#F8C4C4</color>
 </resources>

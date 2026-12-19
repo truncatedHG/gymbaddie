@@ -7,6 +7,7 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.Spinner;
 
+import com.example.stmartincare.R;
 import com.example.stmartincare.data.HospitalRepository;
 import com.example.stmartincare.model.Appointment;
 import com.example.stmartincare.model.Doctor;
@@ -37,6 +38,9 @@ public class PatientDashboardActivity extends BaseDashboardActivity {
         addAction("My Appointments & Cancel", this::showMyAppointments);
         addAction("Booking Guide & ER Check", () -> UiHelpers.showBookingGuideDialog(this));
         addAction("My Notifications", this::showNotifications);
+
+        findViewById(R.id.btnViewAllUpdates).setOnClickListener(v -> showNotifications());
+        findViewById(R.id.cardErNotice).setOnClickListener(v -> UiHelpers.showBookingGuideDialog(this));
     }
 
     private void showServices() {
