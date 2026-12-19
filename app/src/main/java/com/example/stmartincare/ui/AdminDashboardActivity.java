@@ -38,6 +38,11 @@ public class AdminDashboardActivity extends BaseDashboardActivity {
         addAction("Manage Appointments (View / Remove)", this::showAppointments);
     }
 
+    @Override protected void onNavServices() { showServices(); }
+    @Override protected void onNavAppointments() { showAppointments(); }
+    @Override protected void onNavNotifications() { showIncomingRequests(); }
+    @Override protected void onNavMore() { promptQueueDate(); }
+
     private void refreshHeader() {
         setHeader("Admin Dashboard",
                 "Patients: " + repo.getAllPatients().size()

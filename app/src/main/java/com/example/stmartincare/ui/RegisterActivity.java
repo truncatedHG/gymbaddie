@@ -19,6 +19,7 @@ public class RegisterActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_register);
+        UiHelpers.configureAuthScreen(this, findViewById(R.id.authRoot));
 
         HospitalRepository repo = HospitalRepository.get(this);
         SessionManager session = new SessionManager(this);
@@ -31,6 +32,8 @@ public class RegisterActivity extends AppCompatActivity {
         EditText etAddress = findViewById(R.id.etAddress);
         CheckBox cbPwd = findViewById(R.id.cbPwd);
         CheckBox cbSenior = findViewById(R.id.cbSenior);
+
+        findViewById(R.id.btnGoLogin).setOnClickListener(v -> finish());
 
         findViewById(R.id.btnRegister).setOnClickListener(v -> {
             String username = etUser.getText().toString();

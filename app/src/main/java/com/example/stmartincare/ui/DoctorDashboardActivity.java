@@ -23,6 +23,13 @@ public class DoctorDashboardActivity extends BaseDashboardActivity {
         addAction("Set Daily Patient Capacity", this::showCapacityDialog);
     }
 
+    @Override protected void onNavServices() { showCapacityDialog(); }
+    @Override protected void onNavAppointments() { showPatientsForDate(UiHelpers.todayIso()); }
+    @Override protected void onNavNotifications() {
+        UiHelpers.promptText(this, "Date (YYYY-MM-DD)", "YYYY-MM-DD", UiHelpers.todayIso(), this::showPatientsForDate);
+    }
+    @Override protected void onNavMore() { showCapacityDialog(); }
+
     private void refreshHeader() {
         Doctor doc = doctorId > 0 ? repo.getDoctorById(doctorId) : null;
         if (doc == null) {

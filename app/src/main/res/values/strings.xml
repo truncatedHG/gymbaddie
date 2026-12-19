@@ -28,6 +28,8 @@
     <string name="action_login">Sign in</string>
     <string name="action_go_register">New patient? Register</string>
     <string name="action_register">Create Patient Account</string>
+    <string name="subtitle_create_patient_account">Enter your details to register for appointments.</string>
+    <string name="action_back_to_login">Already have an account? Sign in</string>
     <string name="action_booking_guide">Booking Guide &amp; ER Screening</string>
     <string name="action_logout">Log out</string>
     <string name="dashboard_actions">Dashboard Actions</string>

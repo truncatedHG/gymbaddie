@@ -25,6 +25,11 @@ public class StaffDashboardActivity extends BaseDashboardActivity {
         addAction("Update Doctor Schedules & Notify Patients", this::showSchedulesToEdit);
     }
 
+    @Override protected void onNavServices() { showSchedulesToEdit(); }
+    @Override protected void onNavAppointments() { showIncomingRequests(); }
+    @Override protected void onNavNotifications() { showIncomingRequests(); }
+    @Override protected void onNavMore() { promptQueueDate(); }
+
     private void refreshHeader() {
         int pending = repo.getIncomingRequests().size();
         int todayQueue = repo.getQueueForDate(UiHelpers.todayIso()).size();

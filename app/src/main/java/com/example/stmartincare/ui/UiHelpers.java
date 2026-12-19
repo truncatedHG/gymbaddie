@@ -21,6 +21,13 @@ import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
+
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.example.stmartincare.R;
@@ -39,6 +46,31 @@ import java.util.Locale;
 public final class UiHelpers {
 
     private UiHelpers() {
+    }
+
+    public static void configureAuthScreen(AppCompatActivity activity, View root) {
+        if (activity.getSupportActionBar() != null) {
+            activity.getSupportActionBar().hide();
+        }
+        WindowCompat.setDecorFitsSystemWindows(activity.getWindow(), false);
+
+        int initialLeft = root.getPaddingLeft();
+        int initialTop = root.getPaddingTop();
+        int initialRight = root.getPaddingRight();
+        int initialBottom = root.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, windowInsets) -> {
+            Insets systemBars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+            Insets ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime());
+            view.setPadding(initialLeft + systemBars.left, initialTop + systemBars.top,
+                    initialRight + systemBars.right,
+                    initialBottom + Math.max(systemBars.bottom, ime.bottom));
+            return windowInsets;
+        });
+
+        WindowInsetsControllerCompat controller =
+                WindowCompat.getInsetsController(activity.getWindow(), root);
+        controller.setAppearanceLightStatusBars(true);
+        controller.setAppearanceLightNavigationBars(true);
     }
 
     public static String todayIso() {

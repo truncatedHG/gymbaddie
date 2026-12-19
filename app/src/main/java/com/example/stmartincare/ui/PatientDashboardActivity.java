@@ -43,6 +43,11 @@ public class PatientDashboardActivity extends BaseDashboardActivity {
         findViewById(R.id.cardErNotice).setOnClickListener(v -> UiHelpers.showBookingGuideDialog(this));
     }
 
+    @Override protected void onNavServices() { showServices(); }
+    @Override protected void onNavAppointments() { showMyAppointments(); }
+    @Override protected void onNavNotifications() { showNotifications(); }
+    @Override protected void onNavMore() { UiHelpers.showBookingGuideDialog(this); }
+
     private void showServices() {
         List<OutpatientService> list = repo.getActiveServices();
         StringBuilder sb = new StringBuilder();

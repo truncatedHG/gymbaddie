@@ -26,6 +26,7 @@ public class LoginActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_login);
+        UiHelpers.configureAuthScreen(this, findViewById(R.id.authRoot));
         HospitalRepository repo = HospitalRepository.get(this);
 
         EditText etUser = findViewById(R.id.etUsername);
